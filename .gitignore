@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.env.*
+
+# ML artifacts (large — store in R2, not git)
+data/gallery/
+data/precomputed/
+data/samples/
+*.npy
+*.npz
+*.parquet
+*.pt
+*.pth
+*.onnx
+checkpoints/
+
+# Experiment outputs
+experiments/results/*
+!experiments/results/.gitkeep
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Frontend
+app/frontend/node_modules/
+app/frontend/dist/
+app/frontend/.env.local
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Cloudflare / infra secrets
+infra/.dev.vars
+.wrangler/
+
+*.md
+!/README.md

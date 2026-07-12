@@ -1,0 +1,53 @@
+# V1 configuration template — edit values as you implement each module.
+# No secrets here; use .env for API keys if needed later.
+
+project:
+  name: representation-explorer
+  image_size: 224          # DINOv2 default input
+
+models:
+  primary: dinov2_vits14   # torch.hub: facebookresearch/dinov2
+  # comparison: clip         # uncomment in Weekend 2
+
+  dinov2:
+    hub_repo: facebookresearch/dinov2
+    variant: dinov2_vits14
+    patch_size: 14           # 224 / 14 = 16x16 patch grid
+    feature_layer: last      # options: last | second_to_last
+
+clustering:
+  pca_components: 32
+  n_clusters: 4            # tune per object; 3-5 typical for tools
+  random_state: 42
+
+object_discovery:
+  enabled: true            # V1: extract object mask BEFORE part clustering
+  method: tokencut           # you implement: tokencut | lost | threshold
+  # Run part clustering on cropped object region, not full image
+
+affordances:
+  enabled: true
+  heuristics:
+    - elongation             # high aspect ratio → grasp candidate
+    - peripheral             # distance from object centroid
+    - boundary_contact       # fraction of cluster on outer contour
+  # weights: tune manually in notebook 03 before hardcoding
+
+gallery:
+  enabled: false             # enable Weekend 3
+  n_images: 300
+  embedding_models:
+    - dinov2_vits14
+  neighbor_k: 5
+
+paths:
+  data_dir: data
+  samples_dir: data/samples
+  gallery_dir: data/gallery
+  precomputed_dir: data/precomputed
+  results_dir: experiments/results
+
+app:
+  host: "0.0.0.0"
+  port: 8000
+  max_upload_mb: 10
