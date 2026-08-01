@@ -12,7 +12,7 @@ dependencies = [
     "scikit-learn",
     "Pillow",
     "matplotlib",
-    # Optional for gallery tab (add when you reach Weekend 3)
+    # Optional for gallery tab
     # "umap-learn",
     # "open-clip-torch",
 ]

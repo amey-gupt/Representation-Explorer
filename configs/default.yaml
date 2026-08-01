@@ -7,7 +7,7 @@ project:
 
 models:
   primary: dinov2_vits14   # torch.hub: facebookresearch/dinov2
-  # comparison: clip         # uncomment in Weekend 2
+  # comparison: clip         # uncomment in Phase 2
 
   dinov2:
     hub_repo: facebookresearch/dinov2
@@ -22,8 +22,11 @@ clustering:
 
 object_discovery:
   enabled: true            # V1: extract object mask BEFORE part clustering
-  method: tokencut           # you implement: tokencut | lost | threshold
+  method: tokencut           # soft NCut + MaskCut corner/seed polarity
+  soft_affinity: true 
+  tau: 0.2
   # Run part clustering on cropped object region, not full image
+
 
 affordances:
   enabled: true
@@ -34,7 +37,7 @@ affordances:
   # weights: tune manually in notebook 03 before hardcoding
 
 gallery:
-  enabled: false             # enable Weekend 3
+  enabled: false             # enable Phase 3
   n_images: 300
   embedding_models:
     - dinov2_vits14
