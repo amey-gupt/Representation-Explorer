@@ -9,9 +9,11 @@ dependencies = [
     "torch",
     "torchvision",
     "numpy",
+    "scipy",
     "scikit-learn",
     "Pillow",
     "matplotlib",
+    "ipywidgets",
     # Optional for gallery tab
     # "umap-learn",
     # "open-clip-torch",
@@ -22,7 +24,6 @@ dev = [
     "pytest",
     "ruff",
     "ipykernel",
-    "ipywidgets",
 ]
 app = [
     "fastapi",

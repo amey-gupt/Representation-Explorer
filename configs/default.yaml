@@ -3,7 +3,7 @@
 
 project:
   name: representation-explorer
-  image_size: 224          # DINOv2 default input
+  image_size: 448          # any multiple of 14; DINOv2 interpolates pos-embeds
 
 models:
   primary: dinov2_vits14   # torch.hub: facebookresearch/dinov2
@@ -12,7 +12,7 @@ models:
   dinov2:
     hub_repo: facebookresearch/dinov2
     variant: dinov2_vits14
-    patch_size: 14           # 224 / 14 = 16x16 patch grid
+    patch_size: 14           # 448 / 14 = 32x32 patch grid (1024 tokens)
     feature_layer: last      # options: last | second_to_last
 
 clustering:

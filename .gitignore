@@ -10,7 +10,6 @@ venv/
 # ML artifacts (large — store in R2, not git)
 data/gallery/
 data/precomputed/
-data/samples/
 *.npy
 *.npz
 *.parquet
